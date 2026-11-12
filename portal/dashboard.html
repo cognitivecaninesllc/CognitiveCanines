@@ -143,6 +143,25 @@ details.card[open]>summary::after{transform:rotate(180deg)}
       <div id="dogsList" class="gal"></div>
     </div>
 
+    <div class="card" id="planSection">
+      <div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .9-5.1 4.8 1.3 7-6.2-3.4-6.2 3.4 1.3-7L2 9.4l7-.9z"/></svg></span><h2>Your program</h2></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:.8rem;flex-wrap:wrap">
+        <div><div id="planName" style="font-family:var(--serif);font-size:1.5rem;line-height:1.2"></div><div class="meta" id="planSub"></div></div>
+        <button class="btn alt" type="button" id="planBtn">Change my program</button>
+      </div>
+    </div>
+
+    <div id="planModal" role="dialog" aria-modal="true" aria-labelledby="planTitle" style="display:none;position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:50;align-items:center;justify-content:center;padding:16px">
+      <div class="card" style="max-width:440px;width:100%;margin:0">
+        <h2 id="planTitle" style="margin-bottom:.6rem">Changing your program</h2>
+        <p id="planMsg" style="font-size:.95rem;line-height:1.6;color:var(--ink2);margin-bottom:1.1rem"></p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="btn" id="planMail" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Email us to change</a>
+          <button class="btn alt" type="button" id="planClose">Close</button>
+        </div>
+      </div>
+    </div>
+
     <div class="card">
       <div class="card-head"><span class="ico"><svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><h2>Your trainer</h2></div>
       <div id="trainerInfo"><p class="empty">Loading...</p></div>
@@ -348,6 +367,7 @@ async function loadDashboard() {
   if (age) chips.push(`<span class="chip">${esc(age)}</span>`);
   if (client.breed) chips.push(`<span class="chip">${esc(client.breed)}</span>`);
   $('heroChips').innerHTML = chips.join('');
+  setupPlan(client);
 
   loadDogPhoto(uid, client.dog_name);
 
@@ -376,9 +396,75 @@ async function loadDashboard() {
     : '<p class="empty">Nothing here yet. Your trainer will add training plans and handouts as you go.</p>';
 
   const { data: recs } = await supabaseClient.from('recordings').select('*').eq('client_id', client.id).order('session_date', { ascending: false });
+  window.__recs = recs || [];
   $('recordingsList').innerHTML = (recs && recs.length)
-    ? recs.map(r => `<div class="item"><a class="t" href="${esc(safeUrl(r.zoom_link))}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="meta">${r.session_date ? new Date(r.session_date).toLocaleDateString() : ''}</div>${r.notes ? `<div class="desc">${esc(r.notes)}</div>` : ''}</div>`).join('')
+    ? recs.map(r => `<div class="item">${r.file_path
+        ? `<a class="t" href="#" onclick="playRec('${esc(r.id)}');return false">&#9654; ${esc(r.title)}</a>`
+        : `<a class="t" href="${esc(safeUrl(r.zoom_link))}" target="_blank" rel="noopener">${esc(r.title)}</a>`}<div class="meta">${r.session_date ? new Date(r.session_date + 'T00:00:00').toLocaleDateString() : ''}</div>${r.notes ? `<div class="desc">${esc(r.notes)}</div>` : ''}<div id="play-${esc(r.id)}"></div></div>`).join('')
     : '<p class="empty">Your session recordings will show up here after each session.</p>';
+}
+
+function setupPlan(client) {
+  const tier = client.program_tier || '';
+  $('planName').textContent = tier || 'Not set yet';
+  $('planSub').textContent = tier ? 'Your current program' : 'We will set this with you';
+  const open = () => {
+    $('planMsg').textContent = tier
+      ? 'You are on the ' + tier + ' program. To upgrade or downgrade, just contact us and we will take care of it. Changes are made by us, so nothing changes until we confirm with you.'
+      : 'To choose or change your program, just contact us and we will take care of it.';
+    const subj = 'Program change request';
+    const body = 'Hi, this is ' + (client.full_name || '') + (client.dog_name ? ' (dog: ' + client.dog_name + ')' : '') + '. My current program is ' + (tier || 'not set') + '. I would like to change my program. ';
+    $('planMail').href = 'mailto:admin@cognitivecanines.com?subject=' + encodeURIComponent(subj) + '&body=' + encodeURIComponent(body);
+    $('planModal').style.display = 'flex';
+    $('planClose').focus();
+  };
+  const close = () => { $('planModal').style.display = 'none'; $('planBtn').focus(); };
+  $('planBtn').onclick = open;
+  $('planClose').onclick = close;
+  $('planModal').onclick = (e) => { if (e.target === $('planModal')) close(); };
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('planModal').style.display === 'flex') close(); });
+}
+
+
+// Video player with skip and speed buttons (play, pause and the scrub bar are built in)
+function makePlayer(src) {
+  const wrap = document.createElement('div');
+  wrap.style.marginTop = '.5rem';
+  const v = document.createElement('video');
+  v.controls = true; v.preload = 'metadata'; v.setAttribute('playsinline', ''); v.src = src;
+  v.style.cssText = 'width:100%;max-height:70vh;background:#000;border-radius:10px;display:block';
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.5rem';
+  const mk = (label, fn, aria) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; if (aria) b.setAttribute('aria-label', aria);
+    b.style.cssText = 'font:inherit;font-size:13px;padding:.4rem .7rem;min-height:40px;min-width:44px;border-radius:20px;border:1px solid var(--border,#ccc);background:transparent;color:inherit;cursor:pointer';
+    b.onclick = fn; return b;
+  };
+  bar.appendChild(mk('↺ 10s', () => { v.currentTime = Math.max(0, v.currentTime - 10); }, 'Back 10 seconds'));
+  bar.appendChild(mk('10s ↻', () => { v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 10); }, 'Forward 10 seconds'));
+  const sp = document.createElement('span'); sp.textContent = 'Speed'; sp.style.cssText = 'font-size:12px;opacity:.7;margin-left:.4rem';
+  bar.appendChild(sp);
+  const rates = [0.5, 0.75, 1, 1.25, 1.5, 2], rb = [];
+  const paint = () => rb.forEach((b, i) => {
+    const on = rates[i] === v.playbackRate;
+    b.style.background = on ? '#2d3a2e' : 'transparent'; b.style.color = on ? '#fff' : 'inherit';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  rates.forEach(r => { const b = mk(r + 'x', () => { v.playbackRate = r; v.defaultPlaybackRate = r; paint(); }, 'Speed ' + r + ' times'); rb.push(b); bar.appendChild(b); });
+  v.addEventListener('loadedmetadata', paint); v.addEventListener('ratechange', paint);
+  wrap.appendChild(v); wrap.appendChild(bar); paint();
+  return wrap;
+}
+
+async function playRec(id) {
+  const r = (window.__recs || []).find(x => x.id === id); if (!r) return;
+  const box = document.getElementById('play-' + id);
+  if (box.innerHTML) { box.innerHTML = ''; return; }
+  box.innerHTML = '<p class="meta">Loading video...</p>';
+  const { data, error } = await supabaseClient.storage.from('recordings').createSignedUrl(r.file_path, 7200);
+  if (error || !data || !data.signedUrl) { box.innerHTML = '<p class="meta">Could not load this video. Please refresh and try again.</p>'; return; }
+  box.innerHTML = ''; box.appendChild(makePlayer(data.signedUrl));
 }
 
 async function logout() {
