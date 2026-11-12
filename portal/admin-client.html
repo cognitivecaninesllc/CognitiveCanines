@@ -6,6 +6,7 @@
 <title>Manage Client | Cognitive Canines</title>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/tus-js-client@4.1.0/dist/tus.min.js"></script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -164,10 +165,12 @@ body{font-family:var(--sans);color:var(--ink);background:var(--surface);min-heig
     </div>
     <div id="recForm" style="display:none;margin-bottom:1rem">
       <div class="form-group"><label>Session Title</label><input type="text" id="recTitle" placeholder="Session 3 - Leash Work"></div>
-      <div class="form-group"><label>Zoom Recording Link</label><input type="text" id="recUrl" placeholder="https://zoom.us/rec/..."></div>
+      <div class="form-group"><label>Video file</label><input type="file" id="recFile" accept="video/mp4,video/quicktime,video/webm,video/x-m4v,.mp4,.mov,.m4v,.webm"><p class="meta" style="font-size:.78rem;color:var(--muted);margin-top:.3rem">MP4 or MOV works best. Or skip the file and paste a link instead.</p></div>
+      <div class="form-group"><label>Link (only if not uploading a file)</label><input type="text" id="recUrl" placeholder="https://zoom.us/rec/..."></div>
       <div class="form-group"><label>Session Date</label><input type="date" id="recDate"></div>
       <div class="form-group"><label>Notes (optional)</label><textarea id="recNotes" rows="2"></textarea></div>
-      <button class="btn btn-sm" onclick="addRecording()">Save Recording</button>
+      <button class="btn btn-sm" id="recSaveBtn" onclick="addRecording()">Save Recording</button>
+      <p id="recStatus" class="meta" style="font-size:.85rem;margin-top:.6rem;display:none"></p>
     </div>
     <div id="recordingsList"><p class="empty-state">Loading...</p></div>
   </div>
@@ -470,31 +473,128 @@ async function loadRecordings() {
   const list = document.getElementById('recordingsList');
   if (!recs || recs.length === 0) { list.innerHTML = '<p class="empty-state">No recordings yet.</p>'; return; }
   list.innerHTML = recs.map(r => `
-    <div class="rec-item">
-      <div><a href="${esc(safeUrl(r.zoom_link))}" target="_blank" rel="noopener">${esc(r.title)}</a><div class="item-date">${r.session_date ? new Date(r.session_date).toLocaleDateString() : ''}${r.notes ? ' · ' + esc(r.notes) : ''}</div></div>
+    <div class="rec-item" style="flex-wrap:wrap;gap:.5rem">
+      <div style="min-width:0;overflow-wrap:anywhere">${r.file_path
+        ? `<a href="#" onclick="playRec('${esc(r.id)}',this);return false">${esc(r.title)}</a> <span class="item-date">(video)</span>`
+        : `<a href="${esc(safeUrl(r.zoom_link))}" target="_blank" rel="noopener">${esc(r.title)}</a>`}
+        <div class="item-date">${r.session_date ? new Date(r.session_date + 'T00:00:00').toLocaleDateString() : ''}${r.notes ? ' · ' + esc(r.notes) : ''}</div></div>
       ${ROLE === 'admin' ? `<button class="btn btn-sm btn-danger" onclick="deleteRecording('${esc(r.id)}')">Remove</button>` : ''}
+      <div id="play-${esc(r.id)}" style="flex-basis:100%"></div>
     </div>
   `).join('');
+  window.__recs = recs;
+}
+
+
+// Video player with skip and speed buttons (play, pause and the scrub bar are built in)
+function makePlayer(src) {
+  const wrap = document.createElement('div');
+  wrap.style.marginTop = '.5rem';
+  const v = document.createElement('video');
+  v.controls = true; v.preload = 'metadata'; v.setAttribute('playsinline', ''); v.src = src;
+  v.style.cssText = 'width:100%;max-height:70vh;background:#000;border-radius:10px;display:block';
+  const bar = document.createElement('div');
+  bar.style.cssText = 'display:flex;flex-wrap:wrap;gap:.4rem;align-items:center;margin-top:.5rem';
+  const mk = (label, fn, aria) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.textContent = label; if (aria) b.setAttribute('aria-label', aria);
+    b.style.cssText = 'font:inherit;font-size:13px;padding:.4rem .7rem;min-height:40px;min-width:44px;border-radius:20px;border:1px solid var(--border,#ccc);background:transparent;color:inherit;cursor:pointer';
+    b.onclick = fn; return b;
+  };
+  bar.appendChild(mk('↺ 10s', () => { v.currentTime = Math.max(0, v.currentTime - 10); }, 'Back 10 seconds'));
+  bar.appendChild(mk('10s ↻', () => { v.currentTime = Math.min(v.duration || 1e9, v.currentTime + 10); }, 'Forward 10 seconds'));
+  const sp = document.createElement('span'); sp.textContent = 'Speed'; sp.style.cssText = 'font-size:12px;opacity:.7;margin-left:.4rem';
+  bar.appendChild(sp);
+  const rates = [0.5, 0.75, 1, 1.25, 1.5, 2], rb = [];
+  const paint = () => rb.forEach((b, i) => {
+    const on = rates[i] === v.playbackRate;
+    b.style.background = on ? '#2d3a2e' : 'transparent'; b.style.color = on ? '#fff' : 'inherit';
+    b.setAttribute('aria-pressed', on ? 'true' : 'false');
+  });
+  rates.forEach(r => { const b = mk(r + 'x', () => { v.playbackRate = r; v.defaultPlaybackRate = r; paint(); }, 'Speed ' + r + ' times'); rb.push(b); bar.appendChild(b); });
+  v.addEventListener('loadedmetadata', paint); v.addEventListener('ratechange', paint);
+  wrap.appendChild(v); wrap.appendChild(bar); paint();
+  return wrap;
+}
+
+async function playRec(id, el) {
+  const r = (window.__recs || []).find(x => x.id === id); if (!r) return;
+  const box = document.getElementById('play-' + id);
+  if (box.innerHTML) { box.innerHTML = ''; return; }
+  box.innerHTML = '<p class="item-date">Loading video...</p>';
+  const { data, error } = await supabaseClient.storage.from('recordings').createSignedUrl(r.file_path, 7200);
+  if (error || !data || !data.signedUrl) { box.innerHTML = '<p class="item-date">Could not load this video.</p>'; return; }
+  box.innerHTML = ''; box.appendChild(makePlayer(data.signedUrl));
+}
+
+
+// Resumable upload: large videos continue where they left off if the connection drops.
+async function uploadRecording(path, file, type, onProgress) {
+  if (!window.tus) {
+    const { error } = await supabaseClient.storage.from('recordings').upload(path, file, { contentType: type, upsert: false });
+    return error ? error.message : null;
+  }
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (!session) return 'You are signed out. Please log in again.';
+  return new Promise((resolve) => {
+    const up = new tus.Upload(file, {
+      endpoint: 'https://mjgruhbmenjzjcrrwnyl.storage.supabase.co/storage/v1/upload/resumable',
+      retryDelays: [0, 3000, 5000, 10000, 20000],
+      headers: { authorization: 'Bearer ' + session.access_token, apikey: 'sb_publishable_bJS9kA9KG1TT6L_o00TGxw_CB1_GQWa', 'x-upsert': 'false' },
+      uploadDataDuringCreation: true,
+      removeFingerprintOnSuccess: true,
+      metadata: { bucketName: 'recordings', objectName: path, contentType: type, cacheControl: '3600' },
+      chunkSize: 6 * 1024 * 1024,
+      onError: (err) => resolve(String((err && err.message) || err)),
+      onProgress: (sent, total) => onProgress && onProgress(sent, total),
+      onSuccess: () => resolve(null)
+    });
+    up.start();
+  });
 }
 
 async function addRecording() {
-  const title = document.getElementById('recTitle').value;
-  const url = document.getElementById('recUrl').value;
+  const title = document.getElementById('recTitle').value.trim();
+  const url = document.getElementById('recUrl').value.trim();
   const date = document.getElementById('recDate').value;
   const notes = document.getElementById('recNotes').value;
-  if (!title || !url) return;
-  const { error: rErr } = await supabaseClient.from('recordings').insert({ client_id: clientId, title, zoom_link: url, session_date: date || null, notes: notes || null });
-  if (rErr) { alert('Could not save: ' + rErr.message); return; }
-  document.getElementById('recTitle').value = '';
-  document.getElementById('recUrl').value = '';
-  document.getElementById('recDate').value = '';
-  document.getElementById('recNotes').value = '';
+  const file = document.getElementById('recFile').files[0];
+  const st = document.getElementById('recStatus'), btn = document.getElementById('recSaveBtn');
+  const say = (t) => { st.textContent = t; st.style.display = t ? 'block' : 'none'; };
+  if (!title) { say('Please enter a session title.'); return; }
+  if (!file && !url) { say('Choose a video file or paste a link.'); return; }
+  let path = null;
+  btn.disabled = true;
+  if (file) {
+    const ext = (file.name.split('.').pop() || 'mp4').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 5) || 'mp4';
+    const type = file.type || (ext === 'mov' ? 'video/quicktime' : 'video/mp4');
+    path = clientId + '/' + (crypto.randomUUID ? crypto.randomUUID() : Date.now() + '-' + Math.random().toString(16).slice(2)) + '.' + ext;
+    const mb = Math.max(1, Math.round(file.size / 1048576));
+    say('Uploading ' + mb + ' MB. Please keep this page open until it says it is saved.');
+    const uErr = await uploadRecording(path, file, type, (sent, total) => {
+      say('Uploading ' + Math.floor(sent / total * 100) + '% (' + Math.round(sent / 1048576) + ' of ' + mb + ' MB). Keep this page open.');
+    });
+    if (uErr) {
+      say('Upload failed: ' + uErr + (/size|exceed|large|413/i.test(uErr) ? ' (The file is bigger than your Supabase plan allows. Try a smaller or compressed copy.)' : ''));
+      btn.disabled = false; return;
+    }
+  }
+  const { error: rErr } = await supabaseClient.from('recordings').insert({ client_id: clientId, title, zoom_link: path ? null : url, file_path: path, session_date: date || null, notes: notes || null });
+  if (rErr) {
+    if (path) await supabaseClient.storage.from('recordings').remove([path]);
+    say('Could not save: ' + rErr.message); btn.disabled = false; return;
+  }
+  ['recTitle','recUrl','recDate','recNotes','recFile'].forEach(i => document.getElementById(i).value = '');
+  say(''); btn.disabled = false;
   toggleRecForm();
   loadRecordings();
 }
 
 async function deleteRecording(id) {
+  const r = (window.__recs || []).find(x => x.id === id);
+  if (!confirm('Remove this recording? This cannot be undone.')) return;
   await supabaseClient.from('recordings').delete().eq('id', id);
+  if (r && r.file_path) await supabaseClient.storage.from('recordings').remove([r.file_path]);
   loadRecordings();
 }
 
