@@ -4,13 +4,13 @@
 <meta charset="UTF-8">
 <meta name="copyright" content="Cognitive Canines">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="What to buy for the Silver program: required training tools, what they cost, and what your trainer may add later.">
+<meta name="description" content="100% Virtual Balanced Dog Training with One-on-One Trainer Access.">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 <meta name="robots" content="index, follow">
-<title>Tools Guide | Cognitive Canines</title>
-<link rel="canonical" href="https://cognitivecanines.com/tools.html">
+<title>Programs | Cognitive Canines</title>
+<link rel="canonical" href="https://cognitivecanines.com/programs.html">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
 <style>
 
@@ -108,44 +108,71 @@ footer p{font-size:11px;letter-spacing:0.06em}
 }
 
 
-.shop-section{padding:4rem 1.5rem;background:var(--white);transition:background 0.3s}
-.shop-header{text-align:center;margin-bottom:2.5rem}
-.shop-header h2{font-family:var(--serif);font-size:clamp(2rem,6vw,3rem);font-weight:400;margin-bottom:0.6rem}
-.shop-header p{color:var(--muted);font-size:0.9rem;font-weight:300;line-height:1.8;max-width:520px;margin:0 auto}
-.shop-grid{display:flex;flex-direction:column;gap:2px;background:var(--border)}
-.shop-card{background:var(--card-bg);padding:1.8rem 1.5rem;transition:background 0.25s,box-shadow 0.25s,transform 0.25s;border-radius:2px}
-.shop-card:hover{background:var(--card-hover);box-shadow:0 4px 24px rgba(0,0,0,0.08);transform:translateY(-2px)}
-.shop-icon{width:44px;height:44px;background:var(--surface);border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:1rem;transition:background 0.25s}
-.shop-icon svg{width:20px;height:20px;stroke:var(--accent2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.shop-brand{font-size:10px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:0.3rem}
-.shop-card h4{font-family:var(--serif);font-size:1.2rem;font-weight:400;margin-bottom:0.5rem}
-.shop-desc{font-size:0.85rem;color:var(--ink2);line-height:1.75;font-weight:300}
-.shop-cta{display:inline-block;margin-top:1rem;font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:var(--gold);border-bottom:1px solid var(--gold);padding-bottom:2px;text-decoration:none;cursor:pointer;transition:color 0.2s,border-color 0.2s}
-.shop-coming{text-align:center;padding:2rem 1.5rem;font-size:0.85rem;color:var(--muted);font-weight:300;background:var(--surface);border-top:0.5px solid var(--border);transition:background 0.3s}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.35rem}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:0.7rem 1rem;border:0.5px solid var(--border);background:var(--surface);font-family:var(--sans);font-size:0.88rem;color:var(--ink);outline:none;border-radius:2px;transition:border-color 0.2s,background 0.3s,color 0.3s;appearance:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--accent2)}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-submit{width:100%;background:var(--accent);color:#fff;padding:0.85rem;border:none;cursor:pointer;font-family:var(--sans);font-size:12px;font-weight:500;letter-spacing:0.09em;text-transform:uppercase;transition:background 0.2s;border-radius:2px;margin-top:0.4rem}
+.form-submit:hover{background:var(--accent2)}
+.info-box{padding:1.4rem;border-radius:2px;margin-top:1.2rem;transition:background 0.3s}
+.info-box.light{background:var(--surface);border:0.5px solid var(--border)}
+.info-box.dark{background:var(--accent);border:0.5px solid var(--border)}
+.info-box h4{font-size:10px;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.4rem}
+.info-box.light h4{color:var(--accent2)}
+.info-box.dark h4{color:var(--gold2)}
+.info-box p{font-size:0.83rem;line-height:1.7;font-weight:300}
+.info-box.light p{color:var(--muted)}
+.info-box.dark p{color:var(--ink2)}
+
+.tiers{padding:0;position:relative;overflow:hidden}
+.tiers-bg{position:relative;min-height:560px;display:flex;align-items:center;justify-content:center;background:#0a120a}
+.tiers-bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;opacity:0;transition:opacity 0.6s ease}
+.tiers-bg-video.active{opacity:1}
+.tiers-bg-overlay{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(8,18,8,0.82) 0%,rgba(8,18,8,0.72) 100%)}
+.tiers-intro{position:relative;z-index:1;text-align:center;padding:4rem 1.5rem;color:#fff}
+.tiers-intro h2{font-family:var(--serif);font-size:clamp(2rem,6vw,3.5rem);font-weight:400;margin-bottom:0.8rem}
+.tiers-intro p{font-size:0.95rem;color:rgba(255,255,255,0.65);font-weight:300;max-width:500px;margin:0 auto 2.5rem;line-height:1.8}
+.tier-names{display:flex;flex-direction:column;gap:0;width:100%;max-width:440px;margin:0 auto}
+.tier-name-btn{background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.15);color:#fff;padding:1rem 1.5rem;text-align:left;cursor:pointer;transition:all 0.25s;display:flex;justify-content:space-between;align-items:center;font-family:var(--sans);font-size:14px;letter-spacing:0.04em}
+.tier-name-btn:hover{background:rgba(255,255,255,0.13)}
+.tier-name-btn.active{background:var(--gold);border-color:var(--gold)}
+.tier-price-tag{font-size:12px;opacity:0.7}
+.tier-arrow{transition:transform 0.3s;font-size:12px;display:inline-block}
+.tier-name-btn.active .tier-arrow{transform:rotate(180deg)}
+.tiers-detail{padding:3rem 1.5rem;background:var(--white);transition:background 0.3s}
+.tier-panel{display:none}
+.tier-panel.active{display:block}
+.tier-panel h3{font-family:var(--serif);font-size:1.8rem;font-weight:400;margin-bottom:0.5rem}
+.tier-panel .tier-level{font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem}
+.tier-panel p{font-size:0.92rem;color:var(--ink2);line-height:1.8;font-weight:300;margin-bottom:1.5rem}
+.tier-features-list{display:flex;flex-direction:column;gap:0}
+.tier-feat{display:flex;align-items:flex-start;gap:10px;padding:0.7rem 0;border-bottom:0.5px solid var(--border);font-size:0.88rem;color:var(--ink2)}
+.tier-feat:first-child{border-top:0.5px solid var(--border)}
+.tier-feat-check{color:var(--gold);font-weight:700;flex-shrink:0;margin-top:2px}
+.tier-link{display:inline-block;margin-top:1rem;font-size:.85rem;color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.tier-link:hover{opacity:.8}
+.tier-commit{display:inline-block;margin-top:1.2rem;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);border:0.5px solid var(--border);padding:0.3rem 0.8rem;border-radius:2px}
+.tiers-note{text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--muted);font-weight:300}
+.booking{padding:4rem 1.5rem;display:flex;flex-direction:column;gap:3rem;background:var(--surface);transition:background 0.3s}
+.booking-left h2{font-family:var(--serif);font-size:clamp(1.8rem,5vw,2.8rem);font-weight:400;margin-bottom:0.7rem}
+.booking-left p{color:var(--muted);font-size:0.93rem;line-height:1.8;font-weight:300;margin-bottom:1.5rem}
 @media(min-width:768px){
-  .shop-section{padding:6rem 5rem}
-  .shop-grid{display:grid;grid-template-columns:repeat(3,1fr)}
+  .tiers-intro{padding:6rem 5rem}
+  .tiers-detail{padding:4rem 5rem}
+  .booking{flex-direction:row;padding:6rem 5rem;gap:5rem}
+  .booking-left,.booking-right{flex:1}
 }
 
-
-.tg{max-width:760px;margin:0 auto}
-.tg h3{font-family:var(--serif);font-size:1.6rem;font-weight:400;margin:2.6rem 0 .6rem}
-.tg p{color:var(--ink2);font-size:.92rem;line-height:1.8;font-weight:300;margin-bottom:1rem}
-.tg .note{color:var(--muted);font-size:.82rem}
-.tg-list{display:flex;flex-direction:column;gap:2px;background:var(--border);margin:1.2rem 0}
-.tg-item{background:var(--card-bg);padding:1.2rem 1.3rem}
-.tg-top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;flex-wrap:wrap}
-.tg-item h4{font-family:var(--serif);font-size:1.2rem;font-weight:400}
-.tg-price{font-size:.85rem;color:var(--gold);font-weight:500}
-.tg-item p{margin:.4rem 0 0;font-size:.85rem}
-.tg-look{color:var(--muted)}
-.tg-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.2rem 0}
-.tg-table{width:100%;border-collapse:collapse;font-size:.82rem}
-.tg-table th,.tg-table td{padding:.65rem .4rem;border-bottom:.5px solid var(--border);text-align:left}
-.tg-table th{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
-.tg-table td:last-child,.tg-table th:last-child{font-weight:500}
-.tg ul{margin:0 0 1rem 1.2rem;color:var(--ink2);font-size:.92rem;line-height:1.8;font-weight:300}
-.tg a{color:var(--gold)}
+.contact-section,.booking{overflow-x:hidden;overflow-x:clip}
+.quiz-cta{display:flex;flex-direction:column;gap:.9rem;padding:1.2rem;margin-bottom:2rem;background:var(--surface);border:1px solid var(--accent2);border-radius:2px}
+.quiz-cta-text strong{display:block;font-size:.95rem;font-weight:500;color:var(--ink);margin-bottom:.2rem}
+.quiz-cta-text span{display:block;font-size:.83rem;color:var(--muted);line-height:1.6;font-weight:300}
+.quiz-cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.7rem 1.4rem;background:var(--accent);color:#fff;text-decoration:none;font-size:12px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;border-radius:2px;text-align:center}
+.quiz-cta-btn:hover{background:var(--accent2)}
+@media(min-width:600px){.quiz-cta{flex-direction:row;align-items:center;justify-content:space-between}.quiz-cta-btn{flex-shrink:0}}
+.general-q{margin-top:2.2rem;padding-top:1.8rem;border-top:0.5px solid var(--border)}
+.general-q h3{font-family:var(--serif);font-size:1.4rem;font-weight:400;margin-bottom:1rem}
 </style>
 </head>
 <body>
@@ -169,67 +196,122 @@ footer p{font-size:11px;letter-spacing:0.06em}
   <a href="portal/login.html" onclick="closeMenu()">Log In</a>
   <a href="quiz.html" class="nav-cta" onclick="closeMenu()">Book a Session</a>
 </div>
-<div class="status-banner">We're now accepting select clients for select programs. <a href="quiz.html" style="color:#1a1c19;text-decoration:underline">Take the intake quiz</a> to be considered.</div>
+<div class="status-banner">We are now accepting select clients for select programs. <a href="quiz.html" style="color:#1a1c19;text-decoration:underline">Take the intake quiz</a> to be considered.</div>
 
 
-<div style="height:90px"></div>
-<section class="shop-section">
-  <div class="shop-header reveal">
-    <div class="section-eyebrow" style="text-align:center;margin-bottom:0.8rem">Silver Program</div>
-    <h2>Your training tools.</h2>
-    <p>This page lists the training tools you need, what they cost, and what your trainer may add later.</p>
+<section class="tiers">
+  <div class="tiers-bg">
+    <video class="tiers-bg-video active" id="video-bronze" autoplay muted loop playsinline><source src="../videos/bronze.mp4" type="video/mp4"></video>
+    <video class="tiers-bg-video" id="video-silver" autoplay muted loop playsinline><source src="../videos/silver.mp4" type="video/mp4"></video>
+    <video class="tiers-bg-video" id="video-gold" autoplay muted loop playsinline><source src="../videos/gold.mp4" type="video/mp4"></video>
+    <video class="tiers-bg-video" id="video-platinum" autoplay muted loop playsinline><source src="../videos/platinum.mp4" type="video/mp4"></video>
+    <video class="tiers-bg-video" id="video-celestial" autoplay muted loop playsinline><source src="../videos/celestial.mp4" type="video/mp4"></video>
+    <div class="tiers-bg-overlay"></div>
+    <div class="tiers-intro">
+      <div class="section-eyebrow reveal" style="color:var(--gold2)">Membership Programs</div>
+      <h2 class="reveal reveal-delay-1">Find your tier.</h2>
+      <p class="reveal reveal-delay-2">Five levels of support, from self-paced videos to weekly sport and behavior coaching. All sessions are virtual. Dogs never interact with other dogs in any program.</p>
+      <div class="tier-names reveal reveal-delay-3">
+        <button class="tier-name-btn active" onclick="showTier('bronze', this)"><span>I. Bronze</span><span class="tier-price-tag">$29/mo <span class="tier-arrow">▾</span></span></button>
+        <button class="tier-name-btn" onclick="showTier('silver', this)"><span>II. Silver</span><span class="tier-price-tag">$95/mo <span class="tier-arrow">▾</span></span></button>
+        <button class="tier-name-btn" onclick="showTier('gold', this)"><span>III. Gold</span><span class="tier-price-tag">$179/mo <span class="tier-arrow">▾</span></span></button>
+        <button class="tier-name-btn" onclick="showTier('platinum', this)"><span>IV. Platinum</span><span class="tier-price-tag">$249/mo <span class="tier-arrow">▾</span></span></button>
+        <button class="tier-name-btn" onclick="showTier('celestial', this)"><span>V. Celestial</span><span class="tier-price-tag">$399/mo <span class="tier-arrow">▾</span></span></button>
+      </div>
+    </div>
   </div>
-  <div class="tg">
-    <p>Tools fall into two groups. <strong>Confirmed</strong> tools are needed for every Silver member. <strong>Possible</strong> tools are added only if your trainer recommends them after evaluating your dog. Please don't buy a possible tool until your trainer says so.</p>
-    <p class="note">All prices are approximate retail ranges as of December 5, 2026. They vary by store, size, and brand.</p>
-
-    <h3>Confirmed tools</h3>
-    <p>You need three items. Together they cost roughly $35 to $200, depending on your dog's size and the quality you choose.</p>
-    <div class="tg-list">
-      <div class="tg-item"><div class="tg-top"><h4>Slip lead</h4><span class="tg-price">$5 to $25</span></div>
-        <p>For walking, leash handling, and guided corrections during sessions.</p>
-        <p class="tg-look">Look for: leather, 4 to 6 feet, sized for your dog's weight. Rope or braided nylon also works.</p></div>
-      <div class="tg-item"><div class="tg-top"><h4>Crate</h4><span class="tg-price">$20 to $45 for small and medium wire crates, more for large</span></div>
-        <p>For structured rest, house training, and calm settling.</p>
-        <p class="tg-look">Look for: wire, double door, with divider and tray included. Your dog should be able to stand up and turn around.</p></div>
-      <div class="tg-item"><div class="tg-top"><h4>Cot (elevated bed)</h4><span class="tg-price">$10 to $90</span></div>
-        <p>For place work, settling, and giving your dog a defined training spot.</p>
-        <p class="tg-look">Look for: metal frame, washable mesh, non-slip feet, rated for your dog's weight.</p></div>
+  <div class="tiers-detail">
+    <div class="tier-panel active" id="tier-bronze">
+      <h3>Bronze</h3>
+      <div class="tier-level">Self-Paced Videos</div>
+      <p>Self-paced videos on general obedience and puppy raising. Posted to your account once every other week. Watch whenever it works for you. We don't ship tools with Bronze unless they're added on.</p>
+      <div class="tier-features-list">
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Pre-recorded training library</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>General obedience curriculum</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Puppy raising guides</div>
+      </div>
+      <span class="tier-commit">Monthly commitment</span>
     </div>
-    <p>Crate and cot sizes depend on your dog's weight. Each brand has a sizing guide, and we can help you size your dog over Zoom if you need it.</p>
-
-    <h3>Possible tools</h3>
-    <p>These aren't part of the basic Silver program. Your trainer decides after evaluating your dog, and will tell you which one to buy, what size, and how to use it safely. We use only Herm Sprenger prong collars and Mini Educator or Dogtra e-collars, never off-brand equivalents.</p>
-    <div class="tg-list">
-      <div class="tg-item"><div class="tg-top"><h4>Herm Sprenger prong collar</h4><span class="tg-price">$35 to $90</span></div>
-        <p>May be recommended for strong pulling or handling control needs, introduced by your trainer. Price depends on size and finish (chrome or stainless).</p></div>
-      <div class="tg-item"><div class="tg-top"><h4>Basket muzzle</h4><span class="tg-price">Ask your trainer</span></div>
-        <p>For safety during behavior work, vet visits, or public exposure. We recommend Leerburg, Baskerville, and Big Snoof. Each has a sizing guide, and we can help you size your dog over Zoom if you need it.</p></div>
-      <div class="tg-item"><div class="tg-top"><h4>E-collar (Mini Educator or Dogtra)</h4><span class="tg-price">$180 to $280</span></div>
-        <p>May be recommended for advanced off-leash reliability or high-level behavior work. The Mini Educator ET-300 runs about $200 to $220. Dogtra is about $180 to $280, depending on the model.</p></div>
-      <div class="tg-item"><div class="tg-top"><h4>Training tripod</h4><span class="tg-price">Ask your trainer</span></div>
-        <p>For camera placement, so your trainer can watch your sessions.</p></div>
+    <div class="tier-panel" id="tier-silver">
+      <h3>Silver</h3>
+      <div class="tier-level">Live One-on-One Coaching</div>
+      <p>Two live one-on-one Zoom sessions a month with your trainer. You buy your own tools unless they're added on. Our tools guide shows what to get and what it costs.</p>
+      <div class="tier-features-list">
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Two live one-on-one Zoom sessions each month</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Your own tools, with a guide to what to buy</div>
+      </div>
+      <a class="tier-link" href="tools.html">See the tools guide</a><br>
+      <span class="tier-commit">3-month minimum</span>
     </div>
-    <p>Slip lead, prong collar, and e-collar use should always follow your trainer's instruction. Please don't start using any of them on your own.</p>
+    <div class="tier-panel" id="tier-gold">
+      <h3>Gold</h3>
+      <div class="tier-level">Weekly Private Coaching</div>
+      <p>Everything in Silver, plus private one-on-one trainings up to four sessions a month. We ship the tools your dog's protocol calls for, plus a welcome kit. You buy your own crate and cot before the sessions that need them.</p>
+      <div class="tier-features-list">
+        <div class="tier-feat"><span class="tier-feat-check">+</span>All Silver content</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Private one-on-one sessions, up to four a month</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Behavior foundation curriculum</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Slip lead, plus a prong collar if your protocol needs one</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Training journal, bandana, and stickers</div>
+      </div>
+      <a class="tier-link" href="tools.html">See the tools guide</a><br>
+      <span class="tier-commit">4-month minimum</span>
+    </div>
+    <div class="tier-panel" id="tier-platinum">
+      <h3>Platinum</h3>
+      <div class="tier-level">Behavior Modification</div>
+      <p>Everything in Gold, plus behavior modification for minor to moderate issues. Your trainer decides which tools your dog needs and ships them, which may include a prong or an e-collar.</p>
+      <div class="tier-features-list">
+        <div class="tier-feat"><span class="tier-feat-check">+</span>All Gold content and sessions</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Weekly sessions, plus an extra session when you need one</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Advanced behavior modification content</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Tools shipped per your dog's protocol</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Welcome kit: slip lead, training journal, bandana, and stickers</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Basket muzzle or e-collar included if required</div>
+      </div>
+      <span class="tier-commit">5-month minimum</span>
+    </div>
+    <div class="tier-panel" id="tier-celestial">
+      <h3>Celestial</h3>
+      <div class="tier-level">Sport and Behavior</div>
+      <p>Our highest level of coaching. Everything in Platinum, plus guidance for serious behavior cases or sport training. Tools are shipped based on your dog's training plan. An e-collar or prong is only used for behavior work, and only if your trainer decides it's the right tool. We don't ship sport gear, but we will help decide what is the best fit for you and your home.</p>
+      <div class="tier-features-list">
+        <div class="tier-feat"><span class="tier-feat-check">+</span>All Platinum content and sessions</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Weekly sessions, plus an extra session when you need one</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Sport dog training</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>High-level behavior modification</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Welcome kit and protocol-specific equipment shipped</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>E-collar included if required</div>
+      </div>
+      <span class="tier-commit">6-month minimum</span>
+    </div>
+    <p class="tiers-note">Not sure which program to pick? Book a free consultation and we'll help you decide.</p>
+  </div>
+</section>
 
-    <h3>Estimated startup cost</h3>
-    <p>The three confirmed tools total about $35 on a tight budget and about $195 for a large dog with higher quality gear.</p>
-    <div class="tg-wrap"><table class="tg-table">
-      <thead><tr><th>Budget</th><th>Slip lead</th><th>Crate</th><th>Cot</th><th>Total</th></tr></thead>
-      <tbody>
-        <tr><td>Low</td><td>$5</td><td>$20</td><td>$10</td><td>about $35</td></tr>
-        <tr><td>Typical</td><td>$12</td><td>$40</td><td>$70</td><td>about $120</td></tr>
-        <tr><td>High</td><td>$25</td><td>$80</td><td>$90</td><td>about $195</td></tr>
-      </tbody></table></div>
-    <p>The crate figures at the typical and high levels are approximate for medium and large dogs. A Herm Sprenger prong adds about $35 to $90 and an e-collar about $180 to $280, only if your trainer recommends one.</p>
-
-    <h3>Before you buy</h3>
-    <ul>
-      <li>Check the brand's sizing guide before you order. We can help you size your dog over Zoom if you need it.</li>
-      <li>Buy the confirmed tools first. Add a possible tool only when your trainer asks for it.</li>
-      <li>Questions about gear go to <a href="mailto:admin@cognitivecanines.com">admin@cognitivecanines.com</a>.</li>
-    </ul>
-    <p><a href="programs.html">Back to programs</a></p>
+<section class="booking">
+  <div class="booking-left">
+    <div class="section-eyebrow reveal">Get Started</div>
+    <h2 class="reveal reveal-delay-1">Book a consultation.</h2>
+    <p class="reveal reveal-delay-2">Start with our intake quiz. It takes about 3 to 5 minutes, recommends a starting program, and sends us your inquiry, so there's no separate form. We'll reach out within 24 hours.</p>
+    <div class="quiz-cta reveal reveal-delay-3">
+      <div class="quiz-cta-text"><strong>Take the intake quiz and send your inquiry</strong><span>Tell us about you and your dog, and we'll recommend where to start.</span></div>
+      <a class="quiz-cta-btn" href="quiz.html">Start the quiz</a>
+    </div>
+    <div class="general-q reveal reveal-delay-4">
+      <h3>Just have a question?</h3>
+      <form action="https://formspree.io/f/mrppkvdd" method="POST">
+        <input type="hidden" name="inquiry_type" value="General question">
+        <div class="form-group"><label>Your Name</label><input type="text" name="name" placeholder="Jane Smith" required></div>
+        <div class="form-group"><label>Email</label><input type="email" name="email" placeholder="jane@example.com" required></div>
+        <div class="form-group"><label>Your Message</label><textarea name="message" placeholder="How can we help?" required></textarea></div>
+        <button type="submit" class="form-submit">Send Message</button>
+      </form>
+    </div>
+  </div>
+  <div class="booking-right reveal-right">
+    <div class="info-box light"><h4>Our Guarantee</h4><p>Not satisfied after your first session? It is on us. We are committed to finding the right approach for you and your dog, with no exceptions.</p></div>
+    <div class="info-box dark"><h4>Train from anywhere</h4><p>All sessions are entirely virtual, so there are no geographic limits. We work with clients across any time zones.</p></div>
   </div>
 </section>
 
@@ -255,6 +337,24 @@ const observer = new IntersectionObserver((entries) => {
 }, { threshold: 0.12 });
 document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(el => observer.observe(el));
 
+document.querySelectorAll('form[action*="formspree.io"]').forEach(function(form){
+  var hp=document.createElement('input');hp.type='text';hp.name='_gotcha';hp.tabIndex=-1;hp.autocomplete='off';hp.style.cssText='position:absolute;left:-9999px;opacity:0';hp.setAttribute('aria-hidden','true');form.appendChild(hp);
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var btn=form.querySelector('button[type="submit"]');var old=btn.textContent;
+    btn.disabled=true;btn.textContent='Sending...';
+    var err=form.querySelector('.form-error');if(err)err.remove();
+    fetch(form.action,{method:'POST',body:new FormData(form),headers:{'Accept':'application/json'}})
+      .then(function(r){if(r.ok){try{sessionStorage.removeItem('cck_quiz');sessionStorage.removeItem('cck_draft')}catch(e){}window.location.href='thanks.html';}else{throw new Error('fail');}})
+      .catch(function(){
+        btn.disabled=false;btn.textContent=old;
+        var m=document.createElement('p');m.className='form-error';m.style.cssText='color:#b3261e;margin-top:1rem';
+        m.textContent='Something went wrong sending your message. Please try again or email admin@cognitivecanines.com.';
+        form.appendChild(m);
+      });
+  });
+});
+
 function toggleMenu() {
   const nav = document.getElementById('navLinks');
   const btn = document.getElementById('hamburger');
@@ -271,6 +371,17 @@ function closeMenu() {
 }
 </script>
 
+
+<script>
+function showTier(name, btn) {
+  document.querySelectorAll('.tier-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tier-name-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tiers-bg-video').forEach(v => v.classList.remove('active'));
+  document.getElementById('tier-' + name).classList.add('active');
+  document.getElementById('video-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
 
 <script src="chat-widget.js" defer></script>
 </body>
