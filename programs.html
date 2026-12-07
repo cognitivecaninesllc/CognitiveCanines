@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="copyright" content="Cognitive Canines">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Cognitive Canines: 100% virtual, relationship-first dog training. No geographic limits. Train from anywhere in the world.">
+<meta name="description" content="100% Virtual Balanced Dog Training with One-on-One Trainer Access.">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
@@ -150,6 +150,8 @@ footer p{font-size:11px;letter-spacing:0.06em}
 .tier-feat{display:flex;align-items:flex-start;gap:10px;padding:0.7rem 0;border-bottom:0.5px solid var(--border);font-size:0.88rem;color:var(--ink2)}
 .tier-feat:first-child{border-top:0.5px solid var(--border)}
 .tier-feat-check{color:var(--gold);font-weight:700;flex-shrink:0;margin-top:2px}
+.tier-link{display:inline-block;margin-top:1rem;font-size:.85rem;color:var(--gold2);text-decoration:underline;text-underline-offset:3px}
+.tier-link:hover{opacity:.8}
 .tier-commit{display:inline-block;margin-top:1.2rem;font-size:10px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);border:0.5px solid var(--border);padding:0.3rem 0.8rem;border-radius:2px}
 .tiers-note{text-align:center;margin-top:2rem;font-size:0.85rem;color:var(--muted);font-weight:300}
 .booking{padding:4rem 1.5rem;display:flex;flex-direction:column;gap:3rem;background:var(--surface);transition:background 0.3s}
@@ -208,11 +210,11 @@ footer p{font-size:11px;letter-spacing:0.06em}
     <div class="tiers-intro">
       <div class="section-eyebrow reveal" style="color:var(--gold2)">Membership Programs</div>
       <h2 class="reveal reveal-delay-1">Find your tier.</h2>
-      <p class="reveal reveal-delay-2">Five levels of support, from self-paced foundations to elite sport and behavior work. All sessions are virtual. Dogs never interact with other dogs in any program.</p>
+      <p class="reveal reveal-delay-2">Five levels of support, from self-paced videos to weekly sport and behavior coaching. All sessions are virtual. Dogs never interact with other dogs in any program.</p>
       <div class="tier-names reveal reveal-delay-3">
         <button class="tier-name-btn active" onclick="showTier('bronze', this)"><span>I. Bronze</span><span class="tier-price-tag">$29/mo <span class="tier-arrow">▾</span></span></button>
-        <button class="tier-name-btn" onclick="showTier('silver', this)"><span>II. Silver</span><span class="tier-price-tag">$59/mo <span class="tier-arrow">▾</span></span></button>
-        <button class="tier-name-btn" onclick="showTier('gold', this)"><span>III. Gold</span><span class="tier-price-tag">$149/mo <span class="tier-arrow">▾</span></span></button>
+        <button class="tier-name-btn" onclick="showTier('silver', this)"><span>II. Silver</span><span class="tier-price-tag">$95/mo <span class="tier-arrow">▾</span></span></button>
+        <button class="tier-name-btn" onclick="showTier('gold', this)"><span>III. Gold</span><span class="tier-price-tag">$179/mo <span class="tier-arrow">▾</span></span></button>
         <button class="tier-name-btn" onclick="showTier('platinum', this)"><span>IV. Platinum</span><span class="tier-price-tag">$249/mo <span class="tier-arrow">▾</span></span></button>
         <button class="tier-name-btn" onclick="showTier('celestial', this)"><span>V. Celestial</span><span class="tier-price-tag">$399/mo <span class="tier-arrow">▾</span></span></button>
       </div>
@@ -221,8 +223,8 @@ footer p{font-size:11px;letter-spacing:0.06em}
   <div class="tiers-detail">
     <div class="tier-panel active" id="tier-bronze">
       <h3>Bronze</h3>
-      <div class="tier-level">Foundation Access</div>
-      <p>Self-paced video content covering general obedience and puppy raising fundamentals. Learn at your own pace, on your own schedule.</p>
+      <div class="tier-level">Self-Paced Videos</div>
+      <p>Self-paced videos on general obedience and puppy raising. Posted to your account once every other week. Watch whenever it works for you.</p>
       <div class="tier-features-list">
         <div class="tier-feat"><span class="tier-feat-check">+</span>Pre-recorded training library</div>
         <div class="tier-feat"><span class="tier-feat-check">+</span>General obedience curriculum</div>
@@ -232,52 +234,58 @@ footer p{font-size:11px;letter-spacing:0.06em}
     </div>
     <div class="tier-panel" id="tier-silver">
       <h3>Silver</h3>
-      <div class="tier-level">Live Group Access</div>
-      <p>Everything in Bronze plus live group video sessions where you can learn alongside other handlers and get real-time guidance from your trainer.</p>
+      <div class="tier-level">Live One-on-One Coaching</div>
+      <p>Two live one-on-one Zoom sessions a month with your trainer. You buy your own tools, and our tools guide shows what to get and what it costs.</p>
       <div class="tier-features-list">
-        <div class="tier-feat"><span class="tier-feat-check">+</span>All Bronze content</div>
-        <div class="tier-feat"><span class="tier-feat-check">+</span>Live group video sessions</div>
-        <div class="tier-feat"><span class="tier-feat-check">+</span>Real-time Q&amp;A with your trainer</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Two live one-on-one Zoom sessions each month</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Your own tools, with a guide to what to buy</div>
       </div>
-      <span class="tier-commit">Monthly commitment</span>
+      <a class="tier-link" href="tools.html">See the tools guide</a><br>
+      <span class="tier-commit">3-month minimum</span>
     </div>
     <div class="tier-panel" id="tier-gold">
       <h3>Gold</h3>
-      <div class="tier-level">Private Coaching</div>
-      <p>Silver access plus private one-on-one video sessions with your trainer. Behavior foundations built from the ground up. Equipment is shipped based on your dog's individual needs and protocol.</p>
+      <div class="tier-level">Weekly Private Coaching</div>
+      <p>Everything in Silver, plus private one-on-one trainings up to four sessions a month. We ship the tools your dog's protocol calls for, plus a welcome kit. You buy your own crate and cot before the sessions that need them.</p>
       <div class="tier-features-list">
         <div class="tier-feat"><span class="tier-feat-check">+</span>All Silver content</div>
-        <div class="tier-feat"><span class="tier-feat-check">+</span>Private 1-on-1 video sessions</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Private one-on-one sessions, up to four a month</div>
         <div class="tier-feat"><span class="tier-feat-check">+</span>Behavior foundation curriculum</div>
-        <div class="tier-feat"><span class="tier-feat-check">+</span>Equipment shipped per your dog's protocol</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Slip lead, plus a prong collar if your protocol needs one</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Training journal, bandana, and stickers</div>
       </div>
-      <span class="tier-commit">2-month minimum</span>
+      <a class="tier-link" href="tools.html">See the tools guide</a><br>
+      <span class="tier-commit">4-month minimum</span>
     </div>
     <div class="tier-panel" id="tier-platinum">
       <h3>Platinum</h3>
       <div class="tier-level">Behavior Modification</div>
-      <p>Gold access plus advanced content targeting minor to moderate behavior modification. Your trainer will assess your dog's specific needs and ship the appropriate tools for their protocol, which may include a basket muzzle if required.</p>
+      <p>Everything in Gold, plus behavior modification for minor to moderate issues. Your trainer decides which tools your dog needs and ships them, which may include a prong or an e-collar.</p>
       <div class="tier-features-list">
         <div class="tier-feat"><span class="tier-feat-check">+</span>All Gold content and sessions</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Weekly sessions, plus an extra session when you need one</div>
         <div class="tier-feat"><span class="tier-feat-check">+</span>Advanced behavior modification content</div>
-        <div class="tier-feat"><span class="tier-feat-check">+</span>Protocol-specific equipment shipped</div>
-        <div class="tier-feat"><span class="tier-feat-check">+</span>Basket muzzle included if required</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Tools shipped per your dog's protocol</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Welcome kit: slip lead, training journal, bandana, and stickers</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Basket muzzle or e-collar included if required</div>
       </div>
-      <span class="tier-commit">3-month minimum</span>
+      <span class="tier-commit">5-month minimum</span>
     </div>
     <div class="tier-panel" id="tier-celestial">
       <h3>Celestial</h3>
-      <div class="tier-level">Elite Sport and Behavior</div>
-      <p>The highest level of coaching at Cognitive Canines. Platinum access plus elite guidance for serious behavior cases and sport dog training. Equipment is fully tailored to your dog. An e-collar will be included only if your trainer determines it is the right tool for your dog's protocol.</p>
+      <div class="tier-level">Sport and Behavior</div>
+      <p>Our highest level of coaching. Everything in Platinum, plus guidance for serious behavior cases or sport training. Tools are shipped based on your dog's training plan, and an e-collar or prong only if your trainer decides it's the right tool. We don't ship sport gear, but we will help decide what is the best fit for you and your home.</p>
       <div class="tier-features-list">
         <div class="tier-feat"><span class="tier-feat-check">+</span>All Platinum content and sessions</div>
-        <div class="tier-feat"><span class="tier-feat-check">+</span>Elite sport dog training</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Weekly sessions, plus an extra session when you need one</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Sport dog training</div>
         <div class="tier-feat"><span class="tier-feat-check">+</span>High-level behavior modification</div>
-        <div class="tier-feat"><span class="tier-feat-check">+</span>E-collar included if required by protocol</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>Welcome kit and protocol-specific equipment shipped</div>
+        <div class="tier-feat"><span class="tier-feat-check">+</span>E-collar included if required</div>
       </div>
-      <span class="tier-commit">4-month minimum</span>
+      <span class="tier-commit">6-month minimum</span>
     </div>
-    <p class="tiers-note">Not sure which tier is right for you? Book a free consultation and we will help you find the right fit.</p>
+    <p class="tiers-note">Not sure which program to pick? Book a free consultation and we'll help you decide.</p>
   </div>
 </section>
 
@@ -285,9 +293,9 @@ footer p{font-size:11px;letter-spacing:0.06em}
   <div class="booking-left">
     <div class="section-eyebrow reveal">Get Started</div>
     <h2 class="reveal reveal-delay-1">Book a consultation.</h2>
-    <p class="reveal reveal-delay-2">Start with our intake quiz. It takes about three minutes, recommends a starting program, and sends your inquiry to us in one step, so there is no separate form. We will reach out within 24 hours.</p>
+    <p class="reveal reveal-delay-2">Start with our intake quiz. It takes about 3 to 5 minutes, recommends a starting program, and sends us your inquiry, so there's no separate form. We'll reach out within 24 hours.</p>
     <div class="quiz-cta reveal reveal-delay-3">
-      <div class="quiz-cta-text"><strong>Take the intake quiz and send your inquiry</strong><span>Tell us about you and your dog, and we will recommend where to start.</span></div>
+      <div class="quiz-cta-text"><strong>Take the intake quiz and send your inquiry</strong><span>Tell us about you and your dog, and we'll recommend where to start.</span></div>
       <a class="quiz-cta-btn" href="quiz.html">Start the quiz</a>
     </div>
     <div class="general-q reveal reveal-delay-4">
@@ -302,8 +310,8 @@ footer p{font-size:11px;letter-spacing:0.06em}
     </div>
   </div>
   <div class="booking-right reveal-right">
-    <div class="info-box light"><h4>Our Guarantee</h4><p>Not satisfied after your first session? It is on us. We are committed to finding the right approach for you and your dog, no exceptions.</p></div>
-    <div class="info-box dark"><h4>Train from anywhere</h4><p>All sessions are virtual. No geographic restrictions. We work across time zones, wherever you and your dog call home.</p></div>
+    <div class="info-box light"><h4>Our Guarantee</h4><p>Not satisfied after your first session? It is on us. We are committed to finding the right approach for you and your dog, with no exceptions.</p></div>
+    <div class="info-box dark"><h4>Train from anywhere</h4><p>All sessions are entirely virtual, so there are no geographic limits. We work with clients across any time zones.</p></div>
   </div>
 </section>
 
