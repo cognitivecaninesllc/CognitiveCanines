@@ -259,7 +259,7 @@ async function openResource(id, mode) {
   const { data, error } = await supabaseClient.storage.from('resources').createSignedUrl(r.file_path, 300, opts);
   if (error || !data) {
     if (w) w.close();
-    alert('Sorry, we could not open that file. Please try again or contact us.');
+    alert('Sorry, we couldn\'t open that file. Please try again later or contact us.');
     return;
   }
   if (mode === 'open') { if (w) { w.location.href = data.signedUrl; } else { window.location.href = data.signedUrl; } }
@@ -340,7 +340,7 @@ async function loadDashboard() {
       const { data: ad } = await supabaseClient.from('admins').select('id').eq('auth_id', user.id).maybeSingle();
       if (ad) { window.location.href = 'admin-dashboard.html'; return; }
       $('heroTitle').textContent = 'Welcome';
-      $('heroSub').textContent = 'We could not find your client profile yet. Please email admin@cognitivecanines.com and we will sort it out.';
+      $('heroSub').textContent = 'We couldn\'t find your client profile. Email admin@cognitivecanines.com and we\'ll sort it out.';
       $('content').style.display = 'none';
       return;
     }
@@ -359,8 +359,8 @@ async function loadDashboard() {
   $('heroEyebrow').textContent = greeting();
   $('heroTitle').textContent = 'Hi, ' + firstName + '.';
   $('heroSub').textContent = client.dog_name
-    ? 'Here is everything for ' + client.dog_name + '\'s training, all in one place.'
-    : 'Here is everything for your training, all in one place.';
+    ? 'Here is everything you need for ' + client.dog_name + '\'s training program.'
+    : 'Here is everything you need for your training program.';
   const chips = [];
   if (client.program_tier) chips.push(`<span class="chip tier">${esc(client.program_tier)}</span>`);
   const age = client.dog_birthdate ? ageText(client.dog_birthdate) : (client.dog_age || '');
@@ -410,7 +410,7 @@ function setupPlan(client) {
   $('planSub').textContent = tier ? 'Your current program' : 'We will set this with you';
   const open = () => {
     $('planMsg').textContent = tier
-      ? 'You are on the ' + tier + ' program. To upgrade or downgrade, just contact us and we will take care of it. Changes are made by us, so nothing changes until we confirm with you.'
+      ? 'You\'re on the ' + tier + ' program. To upgrade or downgrade, just contact us and we\'ll take care of it. Nothing changes until we confirm it with you.'
       : 'To choose or change your program, just contact us and we will take care of it.';
     const subj = 'Program change request';
     const body = 'Hi, this is ' + (client.full_name || '') + (client.dog_name ? ' (dog: ' + client.dog_name + ')' : '') + '. My current program is ' + (tier || 'not set') + '. I would like to change my program. ';
