@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="copyright" content="Cognitive Canines">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Cognitive Canines: 100% virtual, relationship-first dog training. No geographic limits. Train from anywhere in the world.">
+<meta name="description" content="100% Virtual Balanced Dog Training with One-on-One Trainer Access.">
 <meta http-equiv="X-Content-Type-Options" content="nosniff">
 <meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
@@ -218,7 +218,7 @@ footer p{font-size:11px;letter-spacing:0.06em}
     <div id="quizIntro">
       <div class="section-eyebrow">Intake Quiz and Inquiry</div>
       <h2>Find your starting point.</h2>
-      <p>Answer a few quick questions about you and your dog, then tell us how to reach you. It takes about three minutes. We will recommend a starting program and send your inquiry to your trainer in one go, so there is no separate form to fill out.</p>
+      <p>Answer a few quick questions about you and your dog, then tell us how to reach you. It takes about 3 to 5 minutes. We will recommend a starting program and send your inquiry to your trainer in one go, so there is no separate form to fill out.</p>
       <button type="button" class="q-btn q-primary" id="startBtn">Start the quiz</button>
       <p class="q-small">Just have a question? <a href="contact.html">Contact us</a>.</p>
     </div>
@@ -413,7 +413,7 @@ var BASE=[
 {k:'concerns',t:"Which behaviors are you seeing?",hint:"Pick any that apply.",m:true,o:["Leash reactivity","Aggression toward dogs or people","Separation anxiety","Resource guarding","Fear","Jumping or mouthing","Recall","Littermate syndrome","None of these"]},
 {k:'severity',t:"How serious is it?",o:["No concerns","Mild","Moderate","Serious, including any bite history"]},
 {k:'sport',t:"Any interest in dog sports?",o:["None","Curious","Training or competing"]},
-{k:'support',t:"How much support do you want?",o:["Self-paced videos","Live group sessions","Private coaching"]},
+{k:'support',t:"How much support do you want?",o:["Self-paced videos","Live coaching twice a month","Weekly private coaching"]},
 {k:'good_dog',t:"Describe a “good dog” in your own words.",hint:"This helps us understand what success looks like to you.",text:true},
 {k:'you',t:"How can we reach you?",form:'qYou'},
 {k:'dog',t:"Tell us about your dog.",form:'qDogForm'}
@@ -426,11 +426,11 @@ function buildSteps(){
   extras.length=Math.min(extras.length,n-1);
 }
 var tiers={
-Bronze:["$29/mo","Self-paced foundations with a pre-recorded library."],
-Silver:["$59/mo","Everything in Bronze plus live group video sessions."],
-Gold:["$149/mo","Private one-on-one coaching with behavior foundations."],
-Platinum:["$249/mo","Advanced behavior modification for moderate concerns."],
-Celestial:["$399/mo","Elite sport and high-level behavior coaching."]
+Bronze:["$29/mo","Self-paced videos you can watch whenever and wherever you want."],
+Silver:["$95/mo","Live one-on-one coaching over Zoom. Up to two sessions a month."],
+Gold:["$179/mo","Private one-on-one sessions up to four a month, with tools shipped to you."],
+Platinum:["$249/mo","Advanced behavior modification for minor to moderate concerns."],
+Celestial:["$399/mo","Sport or high-level behavior coaching."]
 };
 var i=0,a={},saving=false,me={};
 function ageText(iso){
@@ -471,8 +471,8 @@ function route(){
   if(a.severity.indexOf('Serious')===0)return null;
   if(a.sport==='Training or competing'||a.goal==='Sport')return 'Celestial';
   if(a.severity==='Moderate')return 'Platinum';
-  if(a.support==='Private coaching')return 'Gold';
-  if(a.support==='Live group sessions')return 'Silver';
+  if(a.support==='Weekly private coaching')return 'Gold';
+  if(a.support==='Live coaching twice a month')return 'Silver';
   return 'Bronze';
 }
 function render(){
@@ -644,10 +644,10 @@ function showResult(tier,saved){
   if(tier){
     $('rHead').textContent=tier+' ('+tiers[tier][0]+')';
     $('rBody').textContent=tiers[tier][1];
-    $('rNote').textContent='This is a starting point. Your consultation confirms the right fit.';
+    $('rNote').textContent='This is just a starting point. We\'ll confirm the right fit when we talk.';
   }else{
     $('rHead').textContent='Let\'s talk first.';
-    $('rBody').textContent='Based on what you shared, the best next step is a consultation before choosing a program.';
+    $('rBody').textContent='From what you\'ve shared so far, we\'d like to talk with you before you choose a program.';
     $('rNote').textContent='';
   }
   $('rSaved').textContent=/[?&]debug/.test(location.search)?('Formspree reply: '+(window.__mailStatus||'none')):'';
