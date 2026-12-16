@@ -644,7 +644,7 @@ function showResult(tier,saved){
   if(tier){
     $('rHead').textContent=tier+' ('+tiers[tier][0]+')';
     $('rBody').textContent=tiers[tier][1];
-    $('rNote').textContent='This is just a starting point. We\'ll confirm the right fit when we talk.';
+    $('rNote').textContent=tier==='Bronze'?'Bronze opens at the end of January. To give you the quality experience you deserve, we\'re only accepting clients at Silver and above until our professional video library is finished. We\'ll talk with you about where to start.':'This is just a starting point. We\'ll confirm the right fit when we talk.';
   }else{
     $('rHead').textContent='Let\'s talk first.';
     $('rBody').textContent='From what you\'ve shared so far, we\'d like to talk with you before you choose a program.';
